@@ -14,7 +14,7 @@ GOOGLE_RESPONSE_URL = "google_response_url"
 
 @task
 def google_oauth_setup():
-    if os.getenv("RC_RUN_ENVIRONMENT") == "cloud":
+    if "RC_RUNTIME_ID" in os.environ:
         raise RuntimeError("Run this task locally only for OAuth setup")
     secret = vault.get_secret(SECRET_NAME)
     email = ImapSmtp(
